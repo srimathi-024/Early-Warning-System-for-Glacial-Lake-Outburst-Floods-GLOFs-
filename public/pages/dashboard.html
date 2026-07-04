@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard – GlacioAlert</title>
+<meta name="description" content="Real-time GLOF monitoring dashboard showing lake metrics, charts, and alert summaries."/>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="app-layout">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fas fa-mountain"></i></div>
+      <div class="sidebar-logo-text"><span class="brand">GlacioAlert</span><span class="tagline">GLOF Warning System</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="monitoring.html" class="nav-item"><i class="fas fa-satellite-dish"></i> Monitoring</a>
+      <a href="alerts.html" class="nav-item"><i class="fas fa-bell"></i> Alerts <span class="nav-badge" id="alert-count">—</span></a>
+      <a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a>
+      <div class="nav-section-label">Info</div>
+      <a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About Project</a>
+      <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i> Contact</a>
+      <div class="nav-section-label">Session</div>
+      <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">G</div>
+        <div class="sidebar-user-info"><span class="name">GlacioAlert</span><span class="role">Monitoring System</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="navbar">
+      <button class="navbar-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+      <div>
+        <div class="navbar-title">Dashboard</div>
+        <div class="navbar-subtitle">Real-time GLOF Monitoring Overview</div>
+      </div>
+      <div style="flex:1"></div>
+      <span class="navbar-clock" id="navbar-clock">—</span>
+      <div class="navbar-actions">
+        <button class="navbar-btn alert-indicator" title="Alerts" onclick="location.href='alerts.html'">
+          <i class="fas fa-bell"></i><span class="alert-dot"></span>
+        </button>
+        <button class="navbar-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Stats Row -->
+      <div class="grid-4 mb-4" id="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon blue"><i class="fas fa-water"></i></div>
+          <div class="stat-info"><div class="value" id="stat-lakes">—</div><div class="label">Lakes Monitored</div><div class="change up"><i class="fas fa-arrow-up"></i> All Active</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon red"><i class="fas fa-exclamation-triangle"></i></div>
+          <div class="stat-info"><div class="value" id="stat-alerts">—</div><div class="label">Active Alerts</div><div class="change down" id="stat-alerts-change">Loading…</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green"><i class="fas fa-satellite-dish"></i></div>
+          <div class="stat-info"><div class="value" id="stat-sensors">—</div><div class="label">Sensors Online</div><div class="change up" id="stat-sensors-change">Loading…</div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon orange"><i class="fas fa-fire"></i></div>
+          <div class="stat-info"><div class="value" id="stat-critical">—</div><div class="label">Critical Risk Lakes</div><div class="change down" id="stat-critical-change">Loading…</div></div>
+        </div>
+      </div>
+
+      <!-- Lake Cards -->
+      <div class="section-title"><i class="fas fa-water"></i> Lake Monitoring</div>
+      <div class="grid-3 mb-4" id="lake-cards">
+        <div class="card text-muted" style="grid-column:1/-1;text-align:center;padding:40px"><i class="fas fa-spinner fa-spin"></i> Loading lake data…</div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid-3 mb-4">
+        <div class="card chart-card" style="grid-column:span 2">
+          <div class="chart-header">
+            <div class="chart-title"><i class="fas fa-chart-line" style="color:var(--primary)"></i> Water Level Trends</div>
+            <select class="filter-select" id="chart-filter" style="min-width:auto;font-size:12px;padding:5px 10px;">
+              <option>All Lakes</option>
+            </select>
+          </div>
+          <div class="chart-container"><canvas id="waterLevelChart" height="120"></canvas></div>
+        </div>
+        <div class="card chart-card">
+          <div class="chart-header"><div class="chart-title"><i class="fas fa-chart-pie" style="color:var(--accent)"></i> Risk Distribution</div></div>
+          <div class="chart-container"><canvas id="riskChart" height="200"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card chart-card mb-4">
+        <div class="chart-header"><div class="chart-title"><i class="fas fa-chart-bar" style="color:var(--risk-high)"></i> Rainfall by Lake (mm)</div></div>
+        <div class="chart-container"><canvas id="rainfallChart" height="80"></canvas></div>
+      </div>
+
+      <!-- Alert Summary -->
+      <div class="section-title"><i class="fas fa-bell"></i> Recent Alerts</div>
+      <div id="alert-summary">
+        <div class="text-muted" style="text-align:center;padding:20px"><i class="fas fa-spinner fa-spin"></i> Loading alerts…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="spinner-text">Loading data…</div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

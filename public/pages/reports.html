@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reports – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fas fa-mountain"></i></div>
+      <div class="sidebar-logo-text"><span class="brand">GlacioAlert</span><span class="tagline">GLOF Warning System</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="monitoring.html" class="nav-item"><i class="fas fa-satellite-dish"></i> Monitoring</a>
+      <a href="alerts.html" class="nav-item"><i class="fas fa-bell"></i> Alerts</a>
+      <a href="reports.html" class="nav-item active"><i class="fas fa-file-alt"></i> Reports</a>
+      <div class="nav-section-label">Info</div>
+      <a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About Project</a>
+      <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i> Contact</a>
+      <div class="nav-section-label">Session</div>
+      <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">G</div>
+        <div class="sidebar-user-info"><span class="name">GlacioAlert</span><span class="role">Monitoring System</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="navbar">
+      <button class="navbar-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="navbar-title">Reports</div><div class="navbar-subtitle">Monitoring Reports & Incident Summaries</div></div>
+      <div style="flex:1"></div>
+      <span class="navbar-clock" id="navbar-clock">—</span>
+      <div class="navbar-actions">
+        <button class="navbar-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Monthly stats -->
+      <div class="grid-4 mb-4">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value" id="r-total">—</div><div class="label">Total Reports</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-water"></i></div><div class="stat-info"><div class="value" id="r-lakes">—</div><div class="label">Lakes Covered</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-bell"></i></div><div class="stat-info"><div class="value" id="r-alerts">—</div><div class="label">Total Alerts Raised</div></div></div>
+        <div class="stat-card"><div class="stat-icon red"><i class="fas fa-check-circle"></i></div><div class="stat-info"><div class="value" id="r-resolved">—</div><div class="label">Incidents Resolved</div></div></div>
+      </div>
+
+      <div class="page-header-row mb-4">
+        <div class="section-title mb-0"><i class="fas fa-folder-open"></i> Report Library</div>
+        <select class="filter-select" id="report-type-filter">
+          <option value="">All Types</option>
+          <option>Monthly</option><option>Incident</option><option>Annual</option>
+        </select>
+      </div>
+      <div class="grid-3 mb-4" id="report-cards">
+        <div class="card" style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted)">
+          <i class="fas fa-spinner fa-spin"></i> Loading reports…
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<div id="loading-overlay"><div class="spinner"></div><div class="spinner-text">Loading…</div></div>
+<script src="../js/main.js"></script>
+<script src="../js/reports.js"></script>
+</body>
+</html>

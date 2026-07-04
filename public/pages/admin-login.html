@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Login – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body class="login-body">
+
+<div class="login-card">
+  <!-- Theme Toggle -->
+  <div style="position: absolute; top: 15px; right: 15px;">
+    <button class="navbar-btn" id="theme-toggle" title="Toggle Theme" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff;">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <div class="login-logo">
+    <div class="login-logo-icon" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+    <div class="login-title">Admin Portal</div>
+    <div class="login-subtitle">GlacioAlert — Restricted Access</div>
+  </div>
+
+  <div class="admin-badge" style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.7);">
+    <i class="fas fa-lock" style="color: #ef4444;"></i>
+    Authorised personnel only. All access is logged.
+  </div>
+
+  <form class="login-form" id="admin-login-form">
+    <div class="form-group">
+      <label class="form-label" for="admin-email">Admin Email</label>
+      <input type="email" class="form-control" id="admin-email" placeholder="admin@glacioalert.com" required autocomplete="email"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="admin-password">Password</label>
+      <input type="password" class="form-control" id="admin-password" placeholder="••••••••" required autocomplete="current-password"/>
+    </div>
+
+    <div id="error-message" class="form-error" style="margin-bottom: 12px; display: none;"></div>
+
+    <button type="submit" class="login-btn" id="admin-submit-btn" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+      <i class="fas fa-shield-alt"></i> Access Admin Panel
+    </button>
+  </form>
+
+  <div class="login-back">
+    <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    <div style="margin-top: 10px;">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="spinner-text">Authenticating…</div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Theme.init();
+
+  // If already admin, redirect
+  if (localStorage.getItem('ga_token') && localStorage.getItem('ga_role') === 'admin') {
+    window.location.href = 'admin.html';
+    return;
+  }
+
+  const form = document.getElementById('admin-login-form');
+  const errDiv = document.getElementById('error-message');
+  const setError = (msg) => { errDiv.textContent = msg; errDiv.style.display = msg ? 'block' : 'none'; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setError('');
+    const email = document.getElementById('admin-email').value.trim();
+    const password = document.getElementById('admin-password').value;
+    if (!email || !password) { setError('All fields are required.'); return; }
+    Loader.show();
+    try {
+      const data = await API.post('/auth/login', { email, password });
+      if (data.user.role !== 'admin') {
+        setError('Access denied. Admin credentials required.');
+        Loader.hide();
+        return;
+      }
+      localStorage.setItem('ga_token', data.token);
+      localStorage.setItem('ga_role', data.user.role);
+      localStorage.setItem('ga_user', data.user.name);
+      localStorage.setItem('ga_email', data.user.email);
+      Toast.success('Access Granted', `Welcome, ${data.user.name}`);
+      setTimeout(() => window.location.href = 'admin.html', 1000);
+    } catch (err) {
+      setError(err.message || 'Login failed.');
+      Toast.error('Access Denied', err.message);
+    } finally {
+      Loader.hide();
+    }
+  });
+});
+</script>
+</body>
+</html>

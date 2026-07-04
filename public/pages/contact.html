@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fas fa-mountain"></i></div>
+      <div class="sidebar-logo-text"><span class="brand">GlacioAlert</span><span class="tagline">GLOF Warning System</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="monitoring.html" class="nav-item"><i class="fas fa-satellite-dish"></i> Monitoring</a>
+      <a href="alerts.html" class="nav-item"><i class="fas fa-bell"></i> Alerts</a>
+      <a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a>
+      <div class="nav-section-label">Info</div>
+      <a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About Project</a>
+      <a href="contact.html" class="nav-item active"><i class="fas fa-envelope"></i> Contact</a>
+      <div class="nav-section-label">Session</div>
+      <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">G</div>
+        <div class="sidebar-user-info"><span class="name">GlacioAlert</span><span class="role">Monitoring System</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="navbar">
+      <button class="navbar-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="navbar-title">Contact</div><div class="navbar-subtitle">Reach the GlacioAlert Support Team</div></div>
+      <div style="flex:1"></div>
+      <span class="navbar-clock" id="navbar-clock">—</span>
+      <div class="navbar-actions">
+        <button class="navbar-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="grid-2 mb-4" style="grid-template-columns: 1fr 1fr; align-items: start;">
+
+        <!-- Contact Form -->
+        <div class="card">
+          <div class="section-title mb-4" style="font-size:16px;"><i class="fas fa-paper-plane"></i> Send a Message</div>
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="c-name">Your Name</label>
+              <input type="text" class="form-control" id="c-name" placeholder="John Doe" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address</label>
+              <input type="email" class="form-control" id="c-email" placeholder="you@example.com" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-subject">Subject</label>
+              <input type="text" class="form-control" id="c-subject" placeholder="Flood Alert Inquiry" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-message">Message</label>
+              <textarea class="form-control" id="c-message" rows="5" placeholder="Describe your query or feedback…" required></textarea>
+            </div>
+            <div id="c-error" class="form-error" style="display:none;margin-bottom:12px;"></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="c-submit">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Info + Map Placeholder -->
+        <div>
+          <div class="card mb-4">
+            <div class="section-title mb-4" style="font-size:16px;"><i class="fas fa-address-card"></i> Contact Info</div>
+            <div class="contact-info-row"><i class="fas fa-user"></i><span><strong>Srimathi R</strong><br/>Project Developer &amp; Support Lead</span></div>
+            <div class="contact-info-row"><i class="fas fa-envelope"></i><span>srimathi241007@gmail.com</span></div>
+            <div class="contact-info-row"><i class="fas fa-phone"></i><span>+91 78128 87255</span></div>
+            <div class="contact-info-row"><i class="fas fa-clock"></i><span>Mon – Fri, 9:00 AM – 6:00 PM IST</span></div>
+          </div>
+          <!-- Map Placeholder -->
+          <div class="card" style="overflow:hidden; padding:0; min-height:200px; background: linear-gradient(135deg, var(--bg-secondary), var(--card-bg)); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px;">
+            <i class="fas fa-map-marked-alt" style="font-size:40px; color:var(--primary); opacity:0.7;"></i>
+            <span style="font-size:13px; color:var(--text-muted);">Map Integration Placeholder</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section-title mb-4"><i class="fas fa-question-circle"></i> Frequently Asked Questions</div>
+      <div class="card mb-4" id="faq-container">
+        <div class="faq-item">
+          <button class="faq-toggle">What is a Glacial Lake Outburst Flood (GLOF)?<i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer">A GLOF occurs when a dam containing a glacial lake fails suddenly, releasing large amounts of water and debris downstream at high speed. They are triggered by seismic activity, ice melting, or landslide impacts.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle">How does GlacioAlert detect early flood risks?<i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer">GlacioAlert aggregates sensor telemetry (water level, temperature, rainfall) from remote monitoring stations. An analysis engine classifies risk and automatically triggers alerts classified as Critical, High, Medium, or Low.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle">Who can access the admin controls?<i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer">Only registered administrator accounts (role: admin) can add, update, or delete lake/sensor/alert records. Regular users have read-only access to the monitoring dashboard.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle">How do I request access or report an issue?<i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer">Use the contact form above to reach the GlacioAlert support team. Alternatively, email support@glacioalert.gov.in with a subject line describing the issue.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-toggle">Is this system open source?<i class="fas fa-chevron-down"></i></button>
+          <div class="faq-answer">GlacioAlert is a college academic project and its code is available to researchers and collaborators upon requesting access from the development team.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-container"></div>
+<div id="loading-overlay"><div class="spinner"></div><div class="spinner-text">Loading…</div></div>
+<script src="../js/main.js"></script>
+<script src="../js/contact.js"></script>
+</body>
+</html>

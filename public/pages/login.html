@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body class="login-body">
+
+<div class="login-card">
+  <!-- Theme Toggle -->
+  <div style="position: absolute; top: 15px; right: 15px;">
+    <button class="navbar-btn" id="theme-toggle" title="Toggle Theme" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff;">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <div class="login-logo">
+    <div class="login-logo-icon"><i class="fas fa-mountain"></i></div>
+    <div class="login-title">GlacioAlert</div>
+    <div class="login-subtitle">GLOF Early Warning System Portal</div>
+  </div>
+
+  <form class="login-form" id="login-form">
+    <div class="form-group">
+      <label class="form-label" for="login-email">Email Address</label>
+      <input type="email" class="form-control" id="login-email" placeholder="name@email.com" required autocomplete="email"/>
+    </div>
+    
+    <div class="form-group">
+      <label class="form-label" for="login-password">Password</label>
+      <input type="password" class="form-control" id="login-password" placeholder="••••••••" required autocomplete="current-password"/>
+    </div>
+
+    <!-- Error Message Alert -->
+    <div id="error-message" class="form-error" style="margin-bottom: 12px; display: none;"></div>
+
+    <button type="submit" class="login-btn" id="login-submit-btn">
+      <i class="fas fa-sign-in-alt"></i> Sign In
+    </button>
+  </form>
+
+  <div class="login-back">
+    <a href="signup.html">Don't have an account? <strong>Sign Up</strong></a>
+    <div style="margin-top: 14px;">
+      <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="spinner-text">Signing in…</div>
+</div>
+
+<script src="../js/main.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

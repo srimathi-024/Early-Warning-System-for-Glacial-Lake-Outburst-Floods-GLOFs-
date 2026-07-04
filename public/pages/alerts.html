@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Alerts – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon"><i class="fas fa-mountain"></i></div>
+      <div class="sidebar-logo-text"><span class="brand">GlacioAlert</span><span class="tagline">GLOF Warning System</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a href="monitoring.html" class="nav-item"><i class="fas fa-satellite-dish"></i> Monitoring</a>
+      <a href="alerts.html" class="nav-item active"><i class="fas fa-bell"></i> Alerts</a>
+      <a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a>
+      <div class="nav-section-label">Info</div>
+      <a href="about.html" class="nav-item"><i class="fas fa-info-circle"></i> About Project</a>
+      <a href="contact.html" class="nav-item"><i class="fas fa-envelope"></i> Contact</a>
+      <div class="nav-section-label">Session</div>
+      <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">G</div>
+        <div class="sidebar-user-info"><span class="name">GlacioAlert</span><span class="role">Monitoring System</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="navbar">
+      <button class="navbar-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+      <div><div class="navbar-title">Alert Management</div><div class="navbar-subtitle">Warning Alerts & Notification History</div></div>
+      <div style="flex:1"></div>
+      <span class="navbar-clock" id="navbar-clock">—</span>
+      <div class="navbar-actions">
+        <button class="navbar-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <!-- Stats -->
+      <div class="grid-4 mb-4">
+        <div class="stat-card"><div class="stat-icon red"><i class="fas fa-fire"></i></div><div class="stat-info"><div class="value" id="a-critical">—</div><div class="label">Critical</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-exclamation-triangle"></i></div><div class="stat-info"><div class="value" id="a-high">—</div><div class="label">High</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:rgba(245,158,11,.12);color:#d97706;"><i class="fas fa-exclamation-circle"></i></div><div class="stat-info"><div class="value" id="a-medium">—</div><div class="label">Medium</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-check-circle"></i></div><div class="stat-info"><div class="value" id="a-resolved">—</div><div class="label">Resolved</div></div></div>
+      </div>
+
+      <div class="grid-2 mb-4" style="align-items:start">
+        <!-- Active Alerts -->
+        <div class="card">
+          <div class="page-header-row mb-4">
+            <div class="section-title mb-0"><i class="fas fa-radiation-alt"></i> Active Alerts</div>
+            <div class="filter-row">
+              <select class="filter-select" id="severity-filter" style="min-width:130px">
+                <option value="">All Severity</option>
+                <option>Critical</option><option>High</option><option>Medium</option><option>Low</option>
+              </select>
+            </div>
+          </div>
+          <div id="active-alerts">
+            <div class="text-muted" style="text-align:center;padding:24px"><i class="fas fa-spinner fa-spin"></i> Loading…</div>
+          </div>
+        </div>
+
+        <!-- Notification Panel + History -->
+        <div>
+          <div class="card mb-4">
+            <div class="section-title"><i class="fas fa-bell"></i> Notification Panel</div>
+            <div class="notif-panel" id="notif-panel">
+              <div class="text-muted" style="text-align:center;padding:24px"><i class="fas fa-spinner fa-spin"></i></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="section-title"><i class="fas fa-history"></i> Alert History</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Title</th><th>Severity</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody id="alert-history"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONFIRM MODAL ═══════════ -->
+<div id="confirm-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3 class="modal-title">Confirm Action</h3>
+    <p class="modal-message" id="confirm-message">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirm-yes"><i class="fas fa-check"></i> Yes, Proceed</button>
+      <button class="btn btn-secondary" id="confirm-no"><i class="fas fa-times"></i> Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay"><div class="spinner"></div><div class="spinner-text">Loading…</div></div>
+<script src="../js/main.js"></script>
+<script src="../js/alerts.js"></script>
+</body>
+</html>

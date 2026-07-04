@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="sidebar-logo">
+      <div class="sidebar-logo-icon" style="background: linear-gradient(135deg,#ef4444,#b91c1c);"><i class="fas fa-shield-alt"></i></div>
+      <div class="sidebar-logo-text"><span class="brand">GlacioAlert</span><span class="tagline">Admin Panel</span></div>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Dashboard</div>
+      <a href="dashboard.html" class="nav-item"><i class="fas fa-tachometer-alt"></i> Overview</a>
+      <a href="monitoring.html" class="nav-item"><i class="fas fa-satellite-dish"></i> Monitoring</a>
+      <a href="alerts.html" class="nav-item"><i class="fas fa-bell"></i> Alerts</a>
+      <a href="reports.html" class="nav-item"><i class="fas fa-file-alt"></i> Reports</a>
+      <div class="nav-section-label">Admin</div>
+      <a href="admin.html" class="nav-item active"><i class="fas fa-cog"></i> CMS Panel</a>
+      <div class="nav-section-label">Session</div>
+      <a href="#" class="nav-item" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      <a href="index.html" class="nav-item"><i class="fas fa-home"></i> Home</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">A</div>
+        <div class="sidebar-user-info"><span class="name">Admin User</span><span class="role">Administrator</span></div>
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-content">
+    <header class="navbar">
+      <button class="navbar-hamburger" id="hamburger-btn"><i class="fas fa-bars"></i></button>
+      <div>
+        <div class="navbar-title">Admin Panel</div>
+        <div class="navbar-subtitle">Content Management System — Lakes, Sensors, Alerts, Reports</div>
+      </div>
+      <div style="flex:1"></div>
+      <span class="navbar-clock" id="navbar-clock">—</span>
+      <div class="navbar-actions">
+        <button class="navbar-btn" id="theme-toggle" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- Summary Cards -->
+      <div class="grid-4 mb-4" id="admin-summary">
+        <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-water"></i></div><div class="stat-info"><div class="value" id="as-lakes">—</div><div class="label">Lakes</div></div></div>
+        <div class="stat-card"><div class="stat-icon cyan"><i class="fas fa-satellite-dish"></i></div><div class="stat-info"><div class="value" id="as-sensors">—</div><div class="label">Sensors</div></div></div>
+        <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-bell"></i></div><div class="stat-info"><div class="value" id="as-alerts">—</div><div class="label">Alerts</div></div></div>
+        <div class="stat-card"><div class="stat-icon green"><i class="fas fa-file-alt"></i></div><div class="stat-info"><div class="value" id="as-reports">—</div><div class="label">Reports</div></div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="admin-tabs mb-4">
+        <button class="admin-tab active" data-tab="lakes"><i class="fas fa-water"></i> Lakes</button>
+        <button class="admin-tab" data-tab="sensors"><i class="fas fa-satellite-dish"></i> Sensors</button>
+        <button class="admin-tab" data-tab="alerts"><i class="fas fa-bell"></i> Alerts</button>
+        <button class="admin-tab" data-tab="reports"><i class="fas fa-file-alt"></i> Reports</button>
+      </div>
+
+      <!-- ═══════════ LAKES TAB ═══════════ -->
+      <div id="tab-lakes" class="tab-panel">
+        <div class="card mb-4">
+          <div class="section-title mb-4"><i class="fas fa-plus-circle"></i> Add / Edit Lake</div>
+          <form id="lake-form">
+            <input type="hidden" id="lake-id"/>
+            <div class="grid-2 mb-4">
+              <div class="form-group">
+                <label class="form-label">Lake Name *</label>
+                <input type="text" class="form-control" id="l-name" placeholder="e.g. Imja Lake" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location *</label>
+                <input type="text" class="form-control" id="l-location" placeholder="e.g. Khumbu, Nepal" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Water Level (%) *</label>
+                <input type="number" class="form-control" id="l-water" min="0" max="100" placeholder="0–100" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Temperature (°C) *</label>
+                <input type="number" class="form-control" id="l-temp" step="0.1" placeholder="e.g. 4.2" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Rainfall (mm) *</label>
+                <input type="number" class="form-control" id="l-rain" placeholder="e.g. 120" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Risk Level *</label>
+                <select class="form-control" id="l-risk" required>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-control" id="l-status">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="Under Maintenance">Under Maintenance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Area (km²)</label>
+                <input type="number" class="form-control" id="l-area" step="0.01" placeholder="e.g. 1.02"/>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="submit" class="btn btn-primary" id="lake-submit-btn"><i class="fas fa-save"></i> Save Lake</button>
+              <button type="button" class="btn btn-secondary" id="lake-cancel-btn" style="display:none;"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="section-title mb-4"><i class="fas fa-list"></i> All Lakes</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Lake Name</th><th>Location</th><th>Water Level</th><th>Risk</th><th>Status</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="lake-table-body">
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ SENSORS TAB ═══════════ -->
+      <div id="tab-sensors" class="tab-panel" style="display:none;">
+        <div class="card mb-4">
+          <div class="section-title mb-4"><i class="fas fa-plus-circle"></i> Add / Edit Sensor</div>
+          <form id="sensor-form">
+            <input type="hidden" id="sensor-id"/>
+            <div class="grid-2 mb-4">
+              <div class="form-group">
+                <label class="form-label">Sensor ID *</label>
+                <input type="text" class="form-control" id="s-id" placeholder="e.g. SNS-007" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lake Name *</label>
+                <input type="text" class="form-control" id="s-lake" placeholder="e.g. Imja Lake" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type</label>
+                <select class="form-control" id="s-type">
+                  <option>Water Level</option><option>Temperature</option><option>Rainfall</option><option>Seismic</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Battery (%)</label>
+                <input type="number" class="form-control" id="s-battery" min="0" max="100" placeholder="0–100"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-control" id="s-status">
+                  <option>Online</option><option>Offline</option><option>Degraded</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Reading</label>
+                <input type="number" class="form-control" id="s-reading" step="0.1" placeholder="e.g. 82.1"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" id="s-location" placeholder="e.g. North shore"/>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="submit" class="btn btn-primary" id="sensor-submit-btn"><i class="fas fa-save"></i> Save Sensor</button>
+              <button type="button" class="btn btn-secondary" id="sensor-cancel-btn" style="display:none;"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="section-title mb-4"><i class="fas fa-list"></i> All Sensors</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Sensor ID</th><th>Lake</th><th>Type</th><th>Battery</th><th>Status</th><th>Last Reading</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="sensor-table-body">
+                <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ ALERTS TAB ═══════════ -->
+      <div id="tab-alerts" class="tab-panel" style="display:none;">
+        <div class="card mb-4">
+          <div class="section-title mb-4"><i class="fas fa-plus-circle"></i> Add / Edit Alert</div>
+          <form id="alert-form">
+            <input type="hidden" id="alert-id"/>
+            <div class="grid-2 mb-4">
+              <div class="form-group">
+                <label class="form-label">Title *</label>
+                <input type="text" class="form-control" id="al-title" placeholder="e.g. Critical Water Level – Imja Lake" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lake Name</label>
+                <input type="text" class="form-control" id="al-lake" placeholder="e.g. Imja Lake"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Severity *</label>
+                <select class="form-control" id="al-severity" required>
+                  <option>Low</option><option>Medium</option><option>High</option><option>Critical</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-control" id="al-status">
+                  <option>Active</option><option>Acknowledged</option><option>Resolved</option>
+                </select>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Message *</label>
+                <textarea class="form-control" id="al-message" rows="3" placeholder="Describe the alert…" required></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="submit" class="btn btn-primary" id="alert-submit-btn"><i class="fas fa-save"></i> Save Alert</button>
+              <button type="button" class="btn btn-secondary" id="alert-cancel-btn" style="display:none;"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="section-title mb-4"><i class="fas fa-list"></i> All Alerts</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Title</th><th>Lake</th><th>Severity</th><th>Status</th><th>Date</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="alert-table-body">
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════ REPORTS TAB ═══════════ -->
+      <div id="tab-reports" class="tab-panel" style="display:none;">
+        <div class="card mb-4">
+          <div class="section-title mb-4"><i class="fas fa-plus-circle"></i> Generate / Edit Report</div>
+          <form id="report-form">
+            <input type="hidden" id="report-id"/>
+            <div class="grid-2 mb-4">
+              <div class="form-group">
+                <label class="form-label">Report Name *</label>
+                <input type="text" class="form-control" id="r-name" placeholder="e.g. Monthly Monitoring Report – July 2026" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Type</label>
+                <select class="form-control" id="r-type">
+                  <option>Monthly</option><option>Incident</option><option>Annual</option><option>Special</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Period</label>
+                <input type="text" class="form-control" id="r-period" placeholder="e.g. July 2026"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status</label>
+                <select class="form-control" id="r-status">
+                  <option>Draft</option><option>Published</option><option>Archived</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lakes Monitored</label>
+                <input type="number" class="form-control" id="r-lakes" min="0" placeholder="0"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Alerts Raised</label>
+                <input type="number" class="form-control" id="r-alerts" min="0" placeholder="0"/>
+              </div>
+              <div class="form-group" style="grid-column: 1 / -1;">
+                <label class="form-label">Summary *</label>
+                <textarea class="form-control" id="r-summary" rows="4" placeholder="Describe key findings from this reporting period…" required></textarea>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="submit" class="btn btn-primary" id="report-submit-btn"><i class="fas fa-save"></i> Save Report</button>
+              <button type="button" class="btn btn-secondary" id="report-cancel-btn" style="display:none;"><i class="fas fa-times"></i> Cancel</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="section-title mb-4"><i class="fas fa-list"></i> All Reports</div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>Report Name</th><th>Type</th><th>Period</th><th>Status</th><th>Generated</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="report-table-body">
+                <tr><td colspan="6" style="text-align:center;padding:24px;color:var(--text-muted)"><i class="fas fa-spinner fa-spin"></i> Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CONFIRM MODAL ═══════════ -->
+<div id="confirm-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+    <h3 class="modal-title">Confirm Action</h3>
+    <p class="modal-message" id="confirm-message">Are you sure?</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="confirm-yes"><i class="fas fa-check"></i> Yes, Proceed</button>
+      <button class="btn btn-secondary" id="confirm-no"><i class="fas fa-times"></i> Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay"><div class="spinner"></div><div class="spinner-text">Processing…</div></div>
+<script src="../js/main.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

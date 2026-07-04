@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GlacioAlert – Early Warning System for GLOFs</title>
+<meta name="description" content="GlacioAlert is an advanced Early Warning System for Glacial Lake Outburst Floods (GLOFs) providing real-time monitoring of glacial lakes across the Himalayas."/>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body class="home-body">
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+
+  <div class="hero-particles" id="hero-particles"></div>
+  <nav class="hero-nav">
+    <a href="index.html" class="hero-logo">
+      <div class="hero-logo-icon"><i class="fas fa-mountain"></i></div>
+      <div class="hero-logo-text">GlacioAlert<span>GLOF Early Warning System</span></div>
+    </a>
+    <button class="hero-hamburger" id="hero-hamburger" aria-label="Toggle Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="hero-nav-links" id="hero-nav-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="monitoring.html">Monitoring</a>
+      <a href="alerts.html">Alerts</a>
+      <a href="login.html" class="hero-nav-cta" id="nav-login-btn">Login</a>
+      <a href="signup.html" class="hero-nav-cta-secondary" id="nav-signup-btn">Sign Up</a>
+    </div>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      System Operational — 6 Lakes Monitored
+    </div>
+    <h1 class="hero-title">Early Warning System<br/>for <span class="highlight">Glacial Lake<br/>Outburst Floods</span></h1>
+    <p class="hero-subtitle">Advanced real-time monitoring of glacial lakes across the Himalayan and Karakoram ranges. Protecting millions of downstream communities through data-driven early alerts.</p>
+    <div class="hero-cta">
+      <button class="hero-cta-btn hero-cta-primary" onclick="location.href='dashboard.html'">
+        <i class="fas fa-tachometer-alt"></i> View Dashboard
+      </button>
+      <button class="hero-cta-btn hero-cta-secondary" onclick="location.href='monitoring.html'">
+        <i class="fas fa-satellite-dish"></i> Live Monitoring
+      </button>
+    </div>
+    <div class="hero-stats-row">
+      <div class="hero-stat"><div class="hero-stat-num" id="hs1">6</div><div class="hero-stat-label">Lakes Monitored</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="hs2">6</div><div class="hero-stat-label">Active Sensors</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="hs3">2m</div><div class="hero-stat-label">Alert Response</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" id="hs4">24/7</div><div class="hero-stat-label">Monitoring</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="home-section" style="background:var(--bg);">
+  <p class="home-section-title">How GlacioAlert Works</p>
+  <p class="home-section-sub">An integrated system combining IoT sensors, satellite data, and machine learning to provide timely alerts before a GLOF event occurs.</p>
+  <div class="grid-3" style="max-width:1000px;margin:0 auto;">
+    <div class="feature-card animate-in">
+      <div class="feature-icon"><i class="fas fa-satellite-dish"></i></div>
+      <h3 class="feature-title">Real-time Sensor Data</h3>
+      <p class="feature-desc">IoT sensors deployed at glacial lakes continuously measure water levels, temperature, and rainfall, transmitting data every few minutes.</p>
+    </div>
+    <div class="feature-card animate-in" style="animation-delay:0.1s">
+      <div class="feature-icon"><i class="fas fa-brain"></i></div>
+      <h3 class="feature-title">AI Risk Assessment</h3>
+      <p class="feature-desc">Data is analyzed against historical patterns and thresholds to auto-classify risk levels from Low to Critical with high accuracy.</p>
+    </div>
+    <div class="feature-card animate-in" style="animation-delay:0.2s">
+      <div class="feature-icon"><i class="fas fa-bell"></i></div>
+      <h3 class="feature-title">Instant Alerts</h3>
+      <p class="feature-desc">When dangerous thresholds are breached, alerts are instantly dispatched to authorities and communities via multi-channel notifications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OBJECTIVES ===== -->
+<section class="home-section" style="background:var(--bg-card);border-top:1px solid var(--border);">
+  <p class="home-section-title">Key Objectives</p>
+  <p class="home-section-sub">Our mission is to bridge the gap between glacial science and disaster management.</p>
+  <div class="objectives-list">
+    <div class="objective-item">
+      <div class="objective-num">01</div>
+      <div class="objective-text"><h4>Continuous Lake Monitoring</h4><p>Maintain 24/7 real-time surveillance of the 6 highest-risk glacial lakes across the Himalayan region using multi-parameter sensor networks.</p></div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-num">02</div>
+      <div class="objective-text"><h4>Early Detection of Flood Triggers</h4><p>Identify rapid water level rise, moraine destabilization, and abnormal rainfall events within minutes to enable proactive response.</p></div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-num">03</div>
+      <div class="objective-text"><h4>Seamless Authority Communication</h4><p>Instantly relay validated alerts to disaster management authorities, local administrations, and downstream village committees.</p></div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-num">04</div>
+      <div class="objective-text"><h4>Centralized Data Repository</h4><p>Maintain a comprehensive historical database of sensor readings, alerts, and incident reports for research and policy-making.</p></div>
+    </div>
+    <div class="objective-item">
+      <div class="objective-num">05</div>
+      <div class="objective-text"><h4>Scalable & Extensible Platform</h4><p>Design the system to easily onboard new lakes, sensor types, and data sources as the monitored region expands.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COUNTER STATS ===== -->
+<section class="stats-section">
+  <p class="home-section-title" style="color:#fff;">GlacioAlert By The Numbers</p>
+  <p class="home-section-sub">Real impact of proactive GLOF monitoring across the Himalayan region</p>
+  <div class="counter-grid">
+    <div class="counter-card">
+      <div class="counter-num" data-target="6" id="c1">0</div>
+      <div class="counter-label">Glacial Lakes Monitored</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" data-target="24" id="c2">0</div>
+      <div class="counter-label">Sensors Deployed</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" data-target="3" id="c3">0</div>
+      <div class="counter-label">Countries Covered</div>
+    </div>
+    <div class="counter-card">
+      <div class="counter-num" data-target="128" id="c4">0</div>
+      <div class="counter-label">Alerts Issued (2026)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="home-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name"><i class="fas fa-mountain" style="color:#3b82f6;margin-right:8px;"></i>GlacioAlert</div>
+      <p class="footer-brand-desc">A college final-year project — Early Warning System for Glacial Lake Outburst Floods. Built with Node.js, Express, MongoDB & Vanilla JS.</p>
+    </div>
+    <div>
+      <div class="footer-section-title">Navigation</div>
+      <ul class="footer-links">
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="monitoring.html">Monitoring</a></li>
+        <li><a href="alerts.html">Alerts</a></li>
+        <li><a href="reports.html">Reports</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-section-title">Project</div>
+      <ul class="footer-links">
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin-login.html">Admin Login</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-section-title">Contact</div>
+      <div class="footer-contact-item"><i class="fas fa-envelope"></i><span>info@glacioalert.edu.in</span></div>
+      <div class="footer-contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+      <div class="footer-contact-item"><i class="fas fa-map-marker-alt"></i><span>Department of CS, Engineering College</span></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 GlacioAlert. All rights reserved. Built for academic purposes.</p>
+    <p style="color:rgba(255,255,255,0.25);font-size:11px;">Powered by Node.js + MongoDB</p>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+
+<script src="../js/main.js"></script>
+<script>
+// Generate floating particles
+const particleContainer = document.getElementById('hero-particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 60 + 20;
+  p.style.cssText = `
+    width:${size}px;height:${size}px;
+    top:${Math.random()*100}%;left:${Math.random()*100}%;
+    opacity:${Math.random()*0.08+0.02};
+    animation-delay:${Math.random()*8}s;
+    animation-duration:${Math.random()*6+6}s;
+  `;
+  particleContainer.appendChild(p);
+}
+
+// Counter animation
+function animateCounters() {
+  document.querySelectorAll('[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const interval = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current;
+      if (current >= target) clearInterval(interval);
+    }, 30);
+  });
+}
+
+// Trigger counters on scroll
+const statsSection = document.querySelector('.stats-section');
+const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) { animateCounters(); observer.disconnect(); }
+}, { threshold: 0.3 });
+if (statsSection) observer.observe(statsSection);
+
+// Theme init
+Theme.init();
+
+// Mobile Hamburger Toggle
+const heroHamburger = document.getElementById('hero-hamburger');
+const heroNavLinks = document.getElementById('hero-nav-links');
+if (heroHamburger && heroNavLinks) {
+  heroHamburger.addEventListener('click', () => {
+    heroNavLinks.classList.toggle('open');
+    const icon = heroHamburger.querySelector('i');
+    if (heroNavLinks.classList.contains('open')) {
+      icon.className = 'fas fa-times';
+    } else {
+      icon.className = 'fas fa-bars';
+    }
+  });
+}
+
+// Dynamic Auth Links
+const token = localStorage.getItem('ga_token');
+const loginBtn = document.getElementById('nav-login-btn');
+const signupBtn = document.getElementById('nav-signup-btn');
+
+if (token && loginBtn && signupBtn) {
+  loginBtn.textContent = 'Dashboard';
+  loginBtn.href = 'dashboard.html';
+  loginBtn.className = 'hero-nav-cta';
+  
+  signupBtn.textContent = 'Logout';
+  signupBtn.href = '#';
+  signupBtn.className = 'hero-nav-cta-secondary';
+  signupBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    localStorage.removeItem('ga_token');
+    localStorage.removeItem('ga_role');
+    localStorage.removeItem('ga_user');
+    window.location.reload();
+  });
+}
+</script>
+</body>
+</html>
