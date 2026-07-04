@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin Sign Up – GlacioAlert</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<link rel="stylesheet" href="../css/pages.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous"/>
+</head>
+<body class="login-body">
+
+<div class="login-card">
+  <!-- Theme Toggle -->
+  <div style="position: absolute; top: 15px; right: 15px;">
+    <button class="navbar-btn" id="theme-toggle" title="Toggle Theme" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: #fff;">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+
+  <div class="login-logo">
+    <div class="login-logo-icon" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+      <i class="fas fa-shield-alt"></i>
+    </div>
+    <div class="login-title">Admin Registration</div>
+    <div class="login-subtitle">GlacioAlert — Create Admin Account</div>
+  </div>
+
+  <div class="admin-badge" style="background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 10px 16px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.7);">
+    <i class="fas fa-lock" style="color: #ef4444;"></i>
+    Restricted. Only authorised personnel may register.
+  </div>
+
+  <form class="login-form" id="admin-signup-form">
+    <div class="form-group">
+      <label class="form-label" for="admin-name">Full Name</label>
+      <input type="text" class="form-control" id="admin-name" placeholder="admin name" required autocomplete="name"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="admin-signup-email">Admin Email</label>
+      <input type="email" class="form-control" id="admin-signup-email" placeholder="admin email" required autocomplete="email"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="admin-signup-password">Password (min 6 characters)</label>
+      <input type="password" class="form-control" id="admin-signup-password" placeholder="admin password" required autocomplete="new-password" minlength="6"/>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="admin-secret-key">Admin Secret Key</label>
+      <input type="password" class="form-control" id="admin-secret-key" placeholder="secret key" required/>
+    </div>
+
+    <div id="error-message" class="form-error" style="margin-bottom: 12px; display: none;"></div>
+
+    <button type="submit" class="login-btn" id="admin-signup-btn" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">
+      <i class="fas fa-shield-alt"></i> Create Admin Account
+    </button>
+  </form>
+
+  <div class="login-back">
+    <a href="admin-login.html"><i class="fas fa-sign-in-alt"></i> Already have an admin account? <strong>Sign In</strong></a>
+    <div style="margin-top: 10px;">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="spinner-text">Creating admin account…</div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  Theme.init();
+
+  const form = document.getElementById('admin-signup-form');
+  const errDiv = document.getElementById('error-message');
+  const setError = (msg) => { errDiv.textContent = msg; errDiv.style.display = msg ? 'block' : 'none'; };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    setError('');
+
+    const name = document.getElementById('admin-name').value.trim();
+    const email = document.getElementById('admin-signup-email').value.trim();
+    const password = document.getElementById('admin-signup-password').value;
+    const secretKey = document.getElementById('admin-secret-key').value;
+
+    if (!name || !email || !password || !secretKey) {
+      setError('All fields are required.');
+      return;
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters.');
+      return;
+    }
+
+    Loader.show();
+    try {
+      const data = await API.post('/auth/register', { name, email, password, role: 'admin', secretKey });
+      if (data.user.role !== 'admin') {
+        setError('Invalid secret key or admin registration failed.');
+        Loader.hide();
+        return;
+      }
+      localStorage.setItem('ga_token', data.token);
+      localStorage.setItem('ga_role', data.user.role);
+      localStorage.setItem('ga_user', data.user.name);
+      localStorage.setItem('ga_email', data.user.email);
+      Toast.success('Admin Account Created', `Welcome, ${data.user.name}!`);
+      setTimeout(() => window.location.href = 'admin.html', 1000);
+    } catch (err) {
+      setError(err.message || 'Registration failed.');
+      Toast.error('Registration Failed', err.message);
+    } finally {
+      Loader.hide();
+    }
+  });
+});
+</script>
+</body>
+</html>

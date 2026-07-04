@@ -19,7 +19,7 @@
   </div>
 
   <div class="login-logo">
-    <div class="login-logo-icon"><i class="fas fa-mountain"></i></div>
+    <div class="login-logo-icon" id="logo-click-trigger" style="cursor:pointer;"><i class="fas fa-mountain"></i></div>
     <div class="login-title">Create Account</div>
     <div class="login-subtitle">Join GlacioAlert GLOF System</div>
   </div>
@@ -64,5 +64,19 @@
 
 <script src="../js/main.js"></script>
 <script src="../js/auth.js"></script>
+<script>
+  (function () {
+    var count = 0, timer;
+    document.getElementById('logo-click-trigger').addEventListener('click', function () {
+      count++;
+      clearTimeout(timer);
+      timer = setTimeout(function () { count = 0; }, 2000);
+      if (count >= 5) {
+        count = 0;
+        window.location.href = 'admin-signup.html';
+      }
+    });
+  })();
+</script>
 </body>
 </html>

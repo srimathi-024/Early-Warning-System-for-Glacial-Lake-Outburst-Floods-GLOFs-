@@ -2,7 +2,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   // Theme init in case it hasn't run
   Theme.init();
-  
+
+
   const loginForm = document.getElementById('login-form');
   const signupForm = document.getElementById('signup-form');
   const errDiv = document.getElementById('error-message');
